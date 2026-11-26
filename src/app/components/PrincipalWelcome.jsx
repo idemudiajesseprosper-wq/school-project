@@ -212,7 +212,15 @@ export default function PrincipalWelcome() {
 
         @media (max-width: 768px) {
           .welcome-section { flex-direction: column; align-items: center; padding: 60px 24px; gap: 48px; }
-          .portrait-col { position: static; }
+          .portrait-col { position: static; width: 100%; align-items: center; }
+          .portrait-frame { width: 220px; height: 260px; }
+          .speech-col { width: 100%; }
+        }
+        @media (max-width: 480px) {
+          .welcome-section { padding: 48px 20px; gap: 36px; }
+          .portrait-frame { width: 190px; height: 230px; }
+          .quote-block { padding: 14px 18px; margin: 24px 0; }
+          .read-more-btn { width: 100%; text-align: center; }
         }
       `}</style>
 
@@ -228,7 +236,7 @@ export default function PrincipalWelcome() {
           </div>
 
           <div style={{ marginTop: "28px", textAlign: "center" }}>
-            <div className="portrait-name">Mr. [Alfred Idemudia]</div>
+            <div className="portrait-name">Mr. Alfred Idemudia</div>
             <div className="portrait-role">Proprietor &amp; Founder</div>
             <div className="signature">Winners' Foundation</div>
           </div>

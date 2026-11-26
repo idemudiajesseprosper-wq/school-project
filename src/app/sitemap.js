@@ -6,6 +6,7 @@ const publicRoutes = [
   { path: "/admissions", priority: 0.9 },
   { path: "/apply", priority: 0.8 },
   { path: "/gallery", priority: 0.7 },
+  { path: "/alumni", priority: 0.7 },
   { path: "/careers", priority: 0.7 },
   { path: "/contact", priority: 0.8 },
 ];

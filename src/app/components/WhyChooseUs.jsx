@@ -77,6 +77,9 @@ export default function WhyChooseUs() {
 
         @media (max-width: 640px) {
           .wcu-grid { grid-template-columns: 1fr; }
+          .wcu-section { padding: 56px 20px; }
+          .wcu-card { padding: 24px 20px; }
+          .wcu-header { margin-bottom: 36px; }
         }
 
         .wcu-card {

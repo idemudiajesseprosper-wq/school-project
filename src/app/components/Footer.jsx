@@ -1,3 +1,5 @@
+"use client";
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -7,6 +9,7 @@ export default function Footer() {
     { label: "Our Mission", href: "#mission" },
     { label: "Why Choose Us", href: "#why" },
     { label: "What We Offer", href: "#offer" },
+    { label: "Alumni", href: "/alumni" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -264,6 +267,26 @@ export default function Footer() {
           transition: color 0.2s;
         }
         .footer-bottom-links a:hover { color: white; }
+
+        /* ── Mobile overrides ── */
+        @media (max-width: 600px) {
+          .footer-top {
+            padding: 24px 22px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+          }
+          .footer-cta-btn { width: 100%; text-align: center; }
+          .footer-body { padding: 48px 22px 40px; gap: 32px; }
+          .footer-bottom {
+            padding: 20px 22px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+          }
+          .footer-bottom-links { gap: 16px; flex-wrap: wrap; }
+          .social-btn { width: 42px; height: 42px; }
+        }
       `}</style>
 
       <footer className="footer">
@@ -392,9 +415,9 @@ export default function Footer() {
               <div>
                 <div className="footer-contact-label">Address</div>
                 <div className="footer-contact-value">
-                  [2, AIRHUEGHIOMON STREET, OFF ETETE ROAD, ENOGIE, BENIN CITY]
+                  2, Airhueghiomon Street, Off Etete Road, Enogie
                   <br />
-                  [BENIN CITY, EDO STATE]
+                  Benin City, Edo State
                 </div>
               </div>
             </div>
@@ -415,7 +438,9 @@ export default function Footer() {
               </div>
               <div>
                 <div className="footer-contact-label">Phone</div>
-                <div className="footer-contact-value">[08056265923]</div>
+                <div className="footer-contact-value">
+                  <a href="tel:+2348056265923" style={{ color: "inherit", textDecoration: "none" }}>08056265923</a>
+                </div>
               </div>
             </div>
 
@@ -437,7 +462,7 @@ export default function Footer() {
               <div>
                 <div className="footer-contact-label">Email</div>
                 <div className="footer-contact-value">
-                  [wfsonline1999@gmail.com]
+                  <a href="mailto:wfsonline1999@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>wfsonline1999@gmail.com</a>
                 </div>
               </div>
             </div>

@@ -169,6 +169,9 @@ export default function AdminPage() {
           >
             Codes
           </button>
+          <button type="button" onClick={() => router.push("/admin/alumni")} className="bg-amber-500/15 hover:bg-amber-500/25 border border-amber-300/30 text-amber-100 text-xs px-3 py-1.5 rounded-md transition-colors">
+            Alumni stories
+          </button>
           <button
             type="button"
             onClick={() => router.push("/admin/results")}

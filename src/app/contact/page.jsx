@@ -77,6 +77,12 @@ export default function ContactPage() {
           gap: 20px;
         }
         @media (max-width: 768px) { .ways-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 480px) {
+          .ways-section { padding: 48px 20px; }
+          .form-section { padding: 56px 20px; }
+          .form-info-col { flex: none; width: 100%; }
+          .f-row { grid-template-columns: 1fr; }
+        }
         .way-card {
           background: white;
           border: 1px solid #e5e7eb;
@@ -125,6 +131,7 @@ export default function ContactPage() {
         }
         @media (max-width: 768px) {
           .form-section { flex-direction: column; gap: 48px; }
+          .form-info-col { flex: none; width: 100%; }
         }
         .form-info-col {
           flex: 0 0 280px;
@@ -268,9 +275,9 @@ export default function ContactPage() {
             <div className="way-label">Find Us</div>
             <div className="way-title">Visit the School</div>
             <p className="way-value">
-              [School Address]
+              2, Airhueghiomon Street, Off Etete Road, Enogie
               <br />
-              [City, State, Nigeria]
+              Benin City, Edo State, Nigeria
             </p>
             <p className="way-note">Mon – Fri, 7:30am – 3:30pm</p>
           </div>
@@ -291,7 +298,11 @@ export default function ContactPage() {
             </div>
             <div className="way-label">Call Us</div>
             <div className="way-title">Phone & WhatsApp</div>
-            <p className="way-value">[Phone Number]</p>
+            <p className="way-value">
+              <a href="tel:+2348056265923" style={{ color: "inherit", textDecoration: "none" }}>
+                08056265923
+              </a>
+            </p>
             <p className="way-note">Available during school hours</p>
           </div>
 
@@ -312,7 +323,11 @@ export default function ContactPage() {
             </div>
             <div className="way-label">Write To Us</div>
             <div className="way-title">Email Address</div>
-            <p className="way-value">[School Email Address]</p>
+            <p className="way-value">
+              <a href="mailto:wfsonline1999@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>
+                wfsonline1999@gmail.com
+              </a>
+            </p>
             <p className="way-note">We respond within 1–2 business days</p>
           </div>
         </div>

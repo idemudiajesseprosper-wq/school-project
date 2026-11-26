@@ -1,0 +1,128 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Lato:wght@300;400;700&display=swap');
+
+@keyframes alumniRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes alumniSpin { to { transform: rotate(360deg); } }
+.alumni-page { --alumni-blue: #2563eb; --alumni-navy: #13213c; --alumni-gold: #d7a83d; --alumni-ink: #182338; color: var(--alumni-ink); font-family: 'Lato', Arial, sans-serif; }
+.alumni-page * { box-sizing: border-box; }
+.alumni-page a, .alumni-page button, .alumni-page input, .alumni-page select, .alumni-page textarea { font: inherit; }
+.alumni-page a:focus-visible, .alumni-page button:focus-visible, .alumni-page input:focus-visible, .alumni-page select:focus-visible, .alumni-page textarea:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+.alumni-hero { position: relative; min-height: 590px; overflow: hidden; display: flex; align-items: center; background: #101b30; }
+.alumni-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; opacity: .62; }
+.alumni-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,20,40,.92), rgba(9,20,40,.78) 48%, rgba(9,20,40,.2)), linear-gradient(0deg, rgba(9,20,40,.45), transparent 45%); }
+.alumni-hero-inner { position: relative; z-index: 1; width: min(1160px, calc(100% - 64px)); margin: 0 auto; padding: 80px 0 96px; animation: alumniRise .7s ease both; }
+.alumni-eyebrow { display: flex; align-items: center; gap: 11px; color: #f3d88f; text-transform: uppercase; font-size: .68rem; font-weight: 700; letter-spacing: .24em; margin: 0 0 20px; }
+.alumni-eyebrow:before { content: ''; width: 36px; height: 1px; background: currentColor; }
+.alumni-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(3.1rem, 6vw, 5.5rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.04; max-width: 770px; margin: 0 0 22px; color: white; }
+.alumni-hero h1 em { color: #f3d88f; font-style: italic; }
+.alumni-hero-copy { max-width: 570px; margin: 0; color: rgba(255,255,255,.82); font-size: 1.04rem; font-weight: 300; line-height: 1.8; }
+.alumni-hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 33px; }
+.alumni-button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; border-radius: 3px; padding: 0 24px; font-weight: 700; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: transform .2s, background .2s, border-color .2s; }
+.alumni-button:hover { transform: translateY(-2px); }
+.alumni-button-primary { color: white; background: var(--alumni-blue); border: 1px solid var(--alumni-blue); }
+.alumni-button-primary:hover { background: #1d4ed8; }
+.alumni-button-outline { color: white; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.04); }
+.alumni-button-outline:hover { border-color: white; background: rgba(255,255,255,.12); }
+.alumni-intro { padding: 92px 24px 88px; background: white; }
+.alumni-intro-inner { max-width: 850px; margin: 0 auto; text-align: center; }
+.alumni-section-kicker { color: var(--alumni-blue); text-transform: uppercase; letter-spacing: .2em; font-size: .67rem; font-weight: 700; margin: 0 0 13px; }
+.alumni-intro h2, .alumni-section-heading h2, .alumni-form-intro h2 { font: 700 clamp(2.1rem, 4vw, 3.15rem)/1.12 'Playfair Display', Georgia, serif; letter-spacing: -.025em; color: var(--alumni-navy); margin: 0; }
+.alumni-intro-copy { color: #647084; font-size: 1.02rem; line-height: 1.9; max-width: 790px; margin: 20px auto 0; }
+.alumni-intro-rule { width: 48px; height: 2px; background: var(--alumni-gold); margin: 30px auto 0; }
+.alumni-stories-section { padding: 86px 24px 96px; background: #f5f7fa; scroll-margin-top: 30px; }
+.alumni-section-wrap { max-width: 1160px; margin: 0 auto; }
+.alumni-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 35px; }
+.alumni-section-heading h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
+.alumni-section-heading p { max-width: 490px; color: #68758a; line-height: 1.7; margin: 12px 0 0; }
+.alumni-story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
+.alumni-story-card { background: white; border: 1px solid #e7ebf1; border-radius: 8px; padding: 27px 25px 23px; min-height: 284px; display: flex; flex-direction: column; box-shadow: 0 8px 22px rgba(25,43,70,.035); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; animation: alumniRise .5s ease both; }
+.alumni-story-card:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(25,43,70,.09); border-color: #d5dfed; }
+.alumni-card-topline { display: flex; align-items: center; justify-content: space-between; }
+.alumni-quote-mark { font: 700 3.6rem/.7 'Playfair Display', Georgia, serif; color: #dbe8fb; height: 28px; }
+.alumni-stars { display: inline-flex; gap: 2px; color: #d6dce5; font-size: 1rem; letter-spacing: 1px; }
+.alumni-stars .is-filled { color: var(--alumni-gold); }
+.alumni-story-copy { color: #475469; font-size: .94rem; line-height: 1.85; margin: 19px 0 24px; white-space: pre-line; flex: 1; }
+.alumni-story-person { display: flex; align-items: center; gap: 12px; border-top: 1px solid #edf0f4; padding-top: 17px; }
+.alumni-avatar { width: 42px; height: 42px; flex: 0 0 42px; object-fit: cover; border-radius: 50%; border: 2px solid #eef2f8; }
+.alumni-avatar-fallback { display: grid; place-items: center; background: #eaf1fc; color: #2859a8; font-size: .8rem; font-weight: 700; }
+.alumni-person-detail { min-width: 0; }
+.alumni-person-name { color: #1d2a40; font-weight: 700; font-size: .82rem; margin: 0 0 3px; }
+.alumni-person-class { color: #7b8798; font-size: .72rem; margin: 0; }
+.alumni-published-date { color: #8791a0; font-size: .67rem; margin-left: auto; text-align: right; white-space: nowrap; }
+.alumni-loading, .alumni-empty, .alumni-load-error { text-align: center; border: 1px solid #e5eaf1; border-radius: 8px; background: white; padding: 48px 24px; color: #6a778c; }
+.alumni-empty-icon { width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: #eaf1fc; color: #2563eb; font: 1.7rem 'Playfair Display', Georgia, serif; }
+.alumni-empty h3 { font: 700 1.35rem 'Playfair Display', Georgia, serif; color: var(--alumni-navy); margin: 0 0 10px; }
+.alumni-empty p { max-width: 440px; line-height: 1.75; margin: 0 auto 22px; }
+.alumni-load-error { color: #9a3412; border-color: #fed7aa; background: #fff7ed; }
+.alumni-load-more-wrap { display: flex; justify-content: center; padding-top: 34px; }
+.alumni-load-more { border: 1px solid #cbd5e1; color: #23344f; background: white; cursor: pointer; }
+.alumni-load-more:hover { background: #edf3fc; }
+.alumni-load-more:disabled { opacity: .65; cursor: wait; }
+.alumni-story-section { padding: 92px 24px 104px; background: white; scroll-margin-top: 30px; }
+.alumni-form-layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(35px, 7vw, 92px); align-items: start; }
+.alumni-form-intro { position: sticky; top: 110px; padding-top: 16px; }
+.alumni-form-intro h2 { font-size: clamp(2.2rem, 4vw, 3.25rem); }
+.alumni-form-intro > p:not(.alumni-section-kicker) { color: #647084; line-height: 1.85; margin: 18px 0 24px; }
+.alumni-form-note { border-left: 2px solid var(--alumni-gold); padding: 4px 0 4px 15px; color: #7a8494; font-size: .8rem; line-height: 1.7; }
+.alumni-form-card { padding: clamp(23px, 4vw, 40px); border: 1px solid #e6eaf0; border-radius: 8px; background: #fff; box-shadow: 0 18px 48px rgba(18,36,64,.075); }
+.alumni-form-card h3 { font: 700 1.4rem 'Playfair Display', Georgia, serif; color: var(--alumni-navy); margin: 0 0 22px; }
+.alumni-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+.alumni-field { min-width: 0; }
+.alumni-field-full { grid-column: 1 / -1; }
+.alumni-field label { display: block; color: #334158; font-size: .77rem; font-weight: 700; margin-bottom: 8px; }
+.alumni-required { color: #b42318; }
+.alumni-optional { color: #8993a2; font-weight: 400; }
+.alumni-field input:not([type="checkbox"]):not([type="file"]), .alumni-field select, .alumni-field textarea { width: 100%; min-height: 47px; border: 1px solid #d8dee8; border-radius: 4px; background: #fff; padding: 11px 12px; color: #233047; font-size: .87rem; }
+.alumni-field textarea { min-height: 150px; resize: vertical; line-height: 1.7; }
+.alumni-field input::placeholder, .alumni-field textarea::placeholder { color: #9aa4b3; }
+.alumni-field [aria-invalid="true"] { border-color: #dc2626 !important; }
+.alumni-field-error { color: #b42318; font-size: .74rem; margin: 6px 0 0; }
+.alumni-help { color: #8893a2; font-size: .71rem; line-height: 1.5; margin: 7px 0 0; }
+.alumni-file-input { width: 100%; border: 1px dashed #cbd4e1; border-radius: 5px; padding: 12px; color: #657187; font-size: .8rem; background: #f9fafc; }
+.alumni-photo-preview { display: flex; align-items: center; gap: 11px; color: #4c5a70; font-size: .77rem; margin-top: 10px; }
+.alumni-photo-preview img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.alumni-consents { display: grid; gap: 13px; margin: 21px 0; }
+.alumni-checkbox-row { display: flex; align-items: flex-start; gap: 10px; color: #59667a; font-size: .8rem; line-height: 1.6; }
+.alumni-checkbox-row input { width: 17px; height: 17px; flex: 0 0 17px; margin: 2px 0 0; accent-color: var(--alumni-blue); }
+.alumni-form-error { border: 1px solid #fecaca; color: #991b1b; background: #fef2f2; border-radius: 4px; padding: 11px 13px; font-size: .81rem; line-height: 1.55; margin-bottom: 17px; }
+.alumni-submit { width: 100%; min-height: 52px; border: 0; color: white; background: var(--alumni-blue); cursor: pointer; }
+.alumni-submit:hover { background: #1d4ed8; }
+.alumni-submit:disabled { cursor: wait; opacity: .72; transform: none; }
+.alumni-spinner { display: inline-block; width: 15px; height: 15px; border: 2px solid #cbd5e1; border-top-color: #2563eb; border-radius: 50%; margin-right: 9px; vertical-align: -3px; animation: alumniSpin .7s linear infinite; }
+.alumni-spinner-dark { border-color: #cbd5e1; border-top-color: #2563eb; }
+.alumni-success { text-align: center; padding: 24px 6px 10px; }
+.alumni-success-icon { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; background: #eaf7ef; color: #18834f; font-size: 1.7rem; margin: 0 auto 18px; }
+.alumni-success h3 { font-size: 1.55rem; margin-bottom: 10px; }
+.alumni-success p { max-width: 440px; color: #647084; font-size: .9rem; line-height: 1.75; margin: 0 auto 24px; }
+.alumni-home-button { background: var(--alumni-navy); border: 1px solid var(--alumni-navy); color: white; }
+.alumni-home-button:hover { background: #1c3156; }
+.alumni-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (max-width: 900px) {
+  .alumni-hero { min-height: 550px; }
+  .alumni-story-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .alumni-form-layout { grid-template-columns: 1fr; gap: 30px; max-width: 760px; }
+  .alumni-form-intro { position: static; max-width: 640px; }
+}
+@media (max-width: 600px) {
+  .alumni-hero { min-height: 615px; align-items: end; }
+  .alumni-hero-image { object-position: 58% center; }
+  .alumni-hero-shade { background: linear-gradient(0deg, rgba(8,18,36,.96), rgba(8,18,36,.78) 45%, rgba(8,18,36,.22)); }
+  .alumni-hero-inner { width: calc(100% - 42px); padding: 80px 0 48px; }
+  .alumni-hero h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
+  .alumni-hero-copy { font-size: .96rem; }
+  .alumni-hero-actions { display: grid; grid-template-columns: 1fr; }
+  .alumni-button { width: 100%; }
+  .alumni-intro { padding: 70px 22px; }
+  .alumni-intro-copy { font-size: .94rem; }
+  .alumni-stories-section, .alumni-story-section { padding: 68px 20px 76px; }
+  .alumni-section-heading { display: block; margin-bottom: 27px; }
+  .alumni-story-grid { grid-template-columns: 1fr; gap: 13px; }
+  .alumni-story-card { min-height: 0; padding: 23px 20px 19px; }
+  .alumni-published-date { font-size: .62rem; }
+  .alumni-form-grid { grid-template-columns: 1fr; gap: 15px; }
+  .alumni-field-full { grid-column: auto; }
+  .alumni-form-card { padding: 23px 18px; }
+  .alumni-consents { gap: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .alumni-page *, .alumni-page *::before, .alumni-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

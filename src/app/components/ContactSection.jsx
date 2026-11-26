@@ -59,6 +59,12 @@ export default function ContactSection() {
 
         @media (max-width: 768px) {
           .contact-section { flex-direction: column; gap: 56px; padding: 60px 24px; }
+          .contact-info { flex: none; width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+          .contact-section { padding: 48px 20px; }
+          .contact-heading { font-size: 1.7rem; }
         }
 
         /* ── Left info col ── */
@@ -286,9 +292,9 @@ export default function ContactSection() {
             <div>
               <div className="contact-detail-label">Address</div>
               <div className="contact-detail-value">
-                [2, AIRHUEGHIOMON STREET, OFF ETETE ROAD, ENOGIE, BENIN CITY]
+                2, Airhueghiomon Street, Off Etete Road, Enogie, Benin City
                 <br />
-                [BENIN CITY, EDO STATE]
+                Benin City, Edo State
               </div>
             </div>
           </div>
@@ -310,7 +316,9 @@ export default function ContactSection() {
             </div>
             <div>
               <div className="contact-detail-label">Phone</div>
-              <div className="contact-detail-value">[08056265923]</div>
+              <div className="contact-detail-value">
+                <a href="tel:+2348056265923" style={{ color: "inherit", textDecoration: "none" }}>08056265923</a>
+              </div>
             </div>
           </div>
 
@@ -333,7 +341,7 @@ export default function ContactSection() {
             <div>
               <div className="contact-detail-label">Email</div>
               <div className="contact-detail-value">
-                [wfsonline1999@gmail.com]
+                <a href="mailto:wfsonline1999@gmail.com" style={{ color: "inherit", textDecoration: "none" }}>wfsonline1999@gmail.com</a>
               </div>
             </div>
           </div>

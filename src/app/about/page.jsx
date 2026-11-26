@@ -1,7 +1,4 @@
-"use client";
-
-import { useState } from "react";
-import Footer from "../components/Footer";
+﻿import Footer from "../components/Footer";
 import OurMission from "../components/OurMission";
 
 const _PREVIEW = `Winners' foundation school believes in excellence without compromise in all areas of human endeavor. Hence, our motto is "Excellence through faith and industry" the school was born with the intent of raising a generation of pupils and students with solid academic foundation that will promote excellence in any sphere of life, be it academic, spiritual, social and physical. To realize this we have a team of committed dedicated, loving and inspiring teachers to discharge their duties cheerfully and willingly.
@@ -38,7 +35,6 @@ const values = [
 ];
 
 export default function AboutPage() {
-  const [_expanded, _setExpanded] = useState(false);
 
   return (
     <>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import BackButton from "./BackButton";
 import BackToTop from "./BackToTop";
 import Navbar from "./Navbar";
+import ScrollAnimator from "./ScrollAnimator";
 import StudentNotificationListener from "./StudentNotificationListener";
 
 export default function AppChrome({ children }) {
@@ -18,6 +19,7 @@ export default function AppChrome({ children }) {
   return (
     <>
       <StudentNotificationListener />
+      <ScrollAnimator />
       {!isPortalRoute && <Navbar />}
       {pathname !== "/" && <BackButton isPortalRoute={isPortalRoute} />}
 

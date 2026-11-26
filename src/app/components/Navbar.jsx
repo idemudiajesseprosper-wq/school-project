@@ -101,6 +101,7 @@ const navLinks = [
   { label: "About", href: "/about" },
   { label: "Admissions", href: "/admissions" },
   { label: "Gallery", href: "/gallery" },
+  { label: "Alumni", href: "/alumni" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
