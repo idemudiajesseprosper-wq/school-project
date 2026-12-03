@@ -88,7 +88,7 @@ export async function GET(request) {
       filter.$or = [{ fullName: match }, { email: match }];
     }
 
-    const [submissions, total, statusCounts, verifiedApproved, years] =
+    const [submissions, total, statusCounts, years, verifiedApproved] =
       await Promise.all([
         AlumniReview.find(filter)
           .select("+email")
