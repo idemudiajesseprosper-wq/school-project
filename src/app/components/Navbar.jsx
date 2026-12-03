@@ -157,7 +157,7 @@ export default function Navbar() {
         .login-link:hover { color: #111827; }
       `}</style>
 
-      <nav className="sticky top-0 w-full z-50 font-sans">
+      <nav className="sticky inset-x-0 top-0 z-[100] w-full shrink-0 font-sans">
         {/* Top info bar */}
         <div className="bg-white border-b border-gray-100 text-gray-500 text-xs px-6 md:px-10 py-2 flex items-center justify-between">
           <div className="flex items-center gap-4">

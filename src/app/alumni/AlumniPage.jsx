@@ -1,13 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./alumni.css";
+
+const STORY_REFRESH_INTERVAL_MS = 15_000;
 
 const INITIAL_FORM = {
   fullName: "",
   email: "",
   graduationYear: "",
+  classLevel: "",
+  occupation: "",
   rating: "5",
   testimonial: "",
   publicDisplayConsent: false,
@@ -110,32 +114,56 @@ export default function AlumniPage() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const submitLock = useRef(false);
+  const storyRequestId = useRef(0);
+
+  const refreshStories = useCallback(async ({ showLoading = false } = {}) => {
+    const requestId = ++storyRequestId.current;
+    if (showLoading) setStoriesLoading(true);
+
+    try {
+      const response = await fetch("/api/alumni?page=1", {
+        cache: "no-store",
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success)
+        throw new Error(data.message || "Stories are unavailable.");
+      if (requestId !== storyRequestId.current) return;
+
+      setStories(data.reviews);
+      setHasMore(data.hasMore);
+      setPage(1);
+      setStoriesError("");
+    } catch (error) {
+      if (requestId !== storyRequestId.current || !showLoading) return;
+      setStoriesError(error.message || "Alumni stories could not be loaded.");
+    } finally {
+      if (requestId === storyRequestId.current && showLoading)
+        setStoriesLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    let active = true;
-    fetch("/api/alumni?page=1", { cache: "no-store" })
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok || !data.success)
-          throw new Error(data.message || "Stories are unavailable.");
-        if (active) {
-          setStories(data.reviews);
-          setHasMore(data.hasMore);
-        }
-      })
-      .catch((error) => {
-        if (active)
-          setStoriesError(
-            error.message || "Alumni stories could not be loaded.",
-          );
-      })
-      .finally(() => {
-        if (active) setStoriesLoading(false);
-      });
-    return () => {
-      active = false;
+    void refreshStories({ showLoading: true });
+    const intervalId = window.setInterval(() => {
+      void refreshStories();
+    }, STORY_REFRESH_INTERVAL_MS);
+    const refreshOnApproval = (event) => {
+      if (event.key === "alumni-stories-updated") void refreshStories();
     };
-  }, []);
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void refreshStories();
+    };
+
+    window.addEventListener("storage", refreshOnApproval);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+
+    return () => {
+      ++storyRequestId.current;
+      window.clearInterval(intervalId);
+      window.removeEventListener("storage", refreshOnApproval);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+    };
+  }, [refreshStories]);
 
   const updateField = (event) => {
     const { name, value, checked, type } = event.target;
@@ -571,6 +599,62 @@ export default function AlumniPage() {
                           className="alumni-field-error"
                         >
                           {fieldErrors.rating}
+                        </p>
+                      )}
+                    </div>
+                    <div className="alumni-field">
+                      <label htmlFor="alumni-class-level">
+                        Class attended{" "}
+                        <span className="alumni-optional">(Optional)</span>
+                      </label>
+                      <input
+                        id="alumni-class-level"
+                        name="classLevel"
+                        maxLength={100}
+                        value={form.classLevel}
+                        onChange={updateField}
+                        placeholder="e.g. Primary 6 or SS3"
+                        aria-invalid={Boolean(fieldErrors.classLevel)}
+                        aria-describedby={
+                          fieldErrors.classLevel
+                            ? "alumni-class-level-error"
+                            : undefined
+                        }
+                      />
+                      {fieldErrors.classLevel && (
+                        <p
+                          id="alumni-class-level-error"
+                          className="alumni-field-error"
+                        >
+                          {fieldErrors.classLevel}
+                        </p>
+                      )}
+                    </div>
+                    <div className="alumni-field">
+                      <label htmlFor="alumni-occupation">
+                        Occupation{" "}
+                        <span className="alumni-optional">(Optional)</span>
+                      </label>
+                      <input
+                        id="alumni-occupation"
+                        name="occupation"
+                        maxLength={160}
+                        value={form.occupation}
+                        onChange={updateField}
+                        placeholder="e.g. Teacher, designer or entrepreneur"
+                        aria-invalid={Boolean(fieldErrors.occupation)}
+                        aria-describedby={
+                          fieldErrors.occupation
+                            ? "alumni-occupation-error"
+                            : undefined
+                        }
+                      />
+                      {fieldErrors.occupation && (
+                        <p
+                          id="alumni-occupation-error"
+                          className="alumni-field-error"
+                        >
+                          {fieldErrors.occupation}
                         </p>
                       )}
                     </div>

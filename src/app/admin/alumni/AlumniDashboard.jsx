@@ -193,6 +193,12 @@ export default function AlumniDashboard() {
       if (!response.ok || !data.success)
         throw new Error(data.message || "Unable to update this submission.");
       toast.success(data.message);
+      if (["approve", "revoke", "delete"].includes(action)) {
+        window.localStorage.setItem(
+          "alumni-stories-updated",
+          String(Date.now()),
+        );
+      }
       setDialog(null);
       if (selected?._id === submission._id) setSelected(null);
       await loadSubmissions();
@@ -495,28 +501,28 @@ export default function AlumniDashboard() {
 
       {detail && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label="Alumni submission details"
         >
-          <section className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-            <header className="sticky top-0 z-10 flex items-start justify-between border-b border-slate-200 bg-white p-5">
+          <section className="max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl overflow-y-auto rounded-xl bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-2xl">
+            <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white p-4 sm:p-5">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-blue-700">
                   Alumni submission
                 </p>
-                <h2 className="mt-1 text-2xl font-bold text-slate-950">
+                <h2 className="mt-1 text-xl font-bold text-slate-950 sm:text-2xl">
                   {detailLoading ? "Loading details..." : detail.fullName}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                className="grid size-11 shrink-0 place-items-center rounded-lg text-2xl leading-none text-slate-500 hover:bg-slate-100 hover:text-slate-800"
                 aria-label="Close details"
               >
-                ?
+                &times;
               </button>
             </header>
             {detailLoading ? (
@@ -525,7 +531,7 @@ export default function AlumniDashboard() {
                 <div className="h-40 rounded-xl bg-slate-200" />
               </div>
             ) : (
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
                 <div className="grid gap-5 sm:grid-cols-[120px_1fr]">
                   {detail.photo ? (
                     <img
@@ -643,12 +649,12 @@ export default function AlumniDashboard() {
                     </div>
                   )}
                 </dl>
-                <div className="mt-6 flex flex-wrap gap-2">
+                <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                   {!(detail.status === "approved" && detail.isVerified) && (
                     <button
                       type="button"
                       onClick={() => beginAction("approve", detail)}
-                      className="rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
+                      className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 sm:w-auto"
                     >
                       Verify & Approve
                     </button>
@@ -657,7 +663,7 @@ export default function AlumniDashboard() {
                     <button
                       type="button"
                       onClick={() => beginAction("revoke", detail)}
-                      className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-amber-600"
+                      className="w-full rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-bold text-white hover:bg-amber-600 sm:w-auto"
                     >
                       Revoke approval
                     </button>
@@ -666,7 +672,7 @@ export default function AlumniDashboard() {
                     <button
                       type="button"
                       onClick={() => beginAction("reject", detail)}
-                      className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 hover:bg-rose-100"
+                      className="w-full rounded-lg border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 hover:bg-rose-100 sm:w-auto"
                     >
                       Reject Submission
                     </button>
@@ -674,7 +680,7 @@ export default function AlumniDashboard() {
                   <button
                     type="button"
                     onClick={() => beginAction("delete", detail)}
-                    className="rounded-lg px-4 py-2.5 text-sm font-bold text-rose-700 hover:bg-rose-50"
+                    className="w-full rounded-lg px-4 py-2.5 text-sm font-bold text-rose-700 hover:bg-rose-50 sm:w-auto"
                   >
                     Delete permanently
                   </button>
